@@ -10,6 +10,7 @@ model Project {
   id          String    @id @default(cuid())
   title       String
   description String
+  techTags    String[]
   images      String[]
   link        String?
   featured    Boolean   @default(false)
