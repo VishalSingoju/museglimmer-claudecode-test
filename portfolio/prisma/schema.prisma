@@ -7,15 +7,14 @@ generator client {
 }
 
 model Project {
-  id          String    @id @default(cuid())
+  id          String   @id @default(cuid())
   title       String
   description String
-  techTags    String[]
   images      String[]
   link        String?
-  featured    Boolean   @default(false)
-  order       Int       @default(0)
-  createdAt   DateTime  @default(now())
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
 }
 
 model PageContent {
