@@ -1,1 +1,38 @@
-// Placeholder schema - to be populated in Task 2
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  images      String[]
+  link        String?
+  featured    Boolean   @default(false)
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+model PageContent {
+  key   String @id
+  value String
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  content   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+}
+
+model AdminUser {
+  id           String @id @default(cuid())
+  email        String @unique
+  passwordHash String
+}
